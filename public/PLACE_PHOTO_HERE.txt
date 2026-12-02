@@ -1,0 +1,9 @@
+HOW TO ADD YOUR REAL PHOTO
+==========================
+
+1. Take your photo file (the mirror selfie you uploaded).
+2. Rename it to exactly: minhaj.jpg
+3. Place it in THIS folder (the "public" folder).
+4. Rebuild: npm run build
+
+That's it. The site will display your real photo.

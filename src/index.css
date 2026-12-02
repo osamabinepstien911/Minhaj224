@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #060608;
+  --color-panel: #101116;
+  --color-raised: #17181f;
+  --color-graphite: #2a2c34;
+  --color-legend: #c9cbd4;
+  --color-dim: #7c8090;
+  --color-blue: #4c8dff;
+  --color-blue-light: #9fbaff;
+  --color-blue-deep: #1e3a6e;
+  --color-brass: #c8a96a;
+
+  --font-display: "Bebas Neue", "Oswald", "Haettenschweiler", sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: #060608;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #060608;
+    color: #c9cbd4;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #1e3a6e;
+    color: #e8ecf6;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060608;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2c34;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4c8dff;
+  }
+
+  :focus-visible {
+    outline: 1px solid #4c8dff;
+    outline-offset: 3px;
+  }
+}
+
+/* ── Instrument legend: tracked mono small-caps ─────────────────────── */
+.legend {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #7c8090;
+  font-variant-numeric: tabular-nums;
+}
+.legend-tick {
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  background: #4c8dff;
+  vertical-align: middle;
+  margin-right: 0.7em;
+  flex: none;
+}
+
+.display {
+  font-family: var(--font-display);
+  line-height: 0.84;
+  letter-spacing: 0.012em;
+  font-weight: 400;
+}
+
+.hair {
+  background: linear-gradient(90deg, #2a2c34 0%, #2a2c34 60%, rgba(42, 44, 52, 0) 100%);
+  height: 1px;
+  width: 100%;
+  transform-origin: left center;
+}
+
+/* ── Surfaces ───────────────────────────────────────────────────────── */
+.plate {
+  background:
+    linear-gradient(180deg, rgba(23, 24, 31, 0.92) 0%, rgba(16, 17, 22, 0.92) 100%);
+  border: 1px solid #20222a;
+  box-shadow:
+    inset 0 1px 0 rgba(201, 203, 212, 0.06),
+    0 24px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+.milled {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(201, 203, 212, 0.035) 0px,
+      rgba(201, 203, 212, 0.035) 1px,
+      rgba(0, 0, 0, 0) 1px,
+      rgba(0, 0, 0, 0) 3px
+    ),
+    linear-gradient(180deg, #17181f 0%, #0d0e12 100%);
+}
+
+/* ── Film grain over everything ─────────────────────────────────────── */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Typographic treatments ─────────────────────────────────────────── */
+.word-hollow {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #767b8b;
+}
+@media (min-width: 768px) {
+  .word-hollow {
+    -webkit-text-stroke: 2.5px #8b91a3;
+  }
+}
+
+.word-metal {
+  background: linear-gradient(
+    172deg,
+    #f4f6fb 0%,
+    #c4c8d3 22%,
+    #7b8090 44%,
+    #eaedf5 58%,
+    #9aa0ae 76%,
+    #dcdfe8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.word-lit {
+  color: #e9edf7;
+  text-shadow:
+    0 0 28px rgba(76, 141, 255, 0.5),
+    0 0 90px rgba(76, 141, 255, 0.22);
+}
+
+.word-void {
+  color: #08090c;
+  -webkit-text-stroke: 2px #9aa0b0;
+  text-shadow: 0 0 60px rgba(76, 141, 255, 0.28);
+}
+@media (min-width: 1024px) {
+  .word-void {
+    -webkit-text-stroke: 3px #b4bac9;
+  }
+}
+
+.word-brass {
+  background: linear-gradient(170deg, #f0dcb4 0%, #c8a96a 45%, #8a7040 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.outline-plate {
+  border: 1px dashed #2f323c;
+}
+
+/* ── Presentation mode: bigger, calmer, projector-first ─────────────── */
+html.presentation {
+  font-size: 20px;
+}
+html.presentation .grain::after {
+  opacity: 0;
+}
+html.presentation .motion-guard {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ── Small utilities ────────────────────────────────────────────────── */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.vwrite {
+  writing-mode: vertical-rl;
+}
+.link-u {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: left 100%;
+  transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-u:hover {
+  background-size: 100% 1px;
+}
